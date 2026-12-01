@@ -8,6 +8,7 @@
     "results_folder": "",
     "pic_folder": "",
     "pollynet_config_link_file": "test_case_config/pollynet_processing_chain_config_links.xlsx",
+    "polly_global_config": "../ppcpy/config/polly_global_config.json",
 
     "figDPI": 80,
     "fontname": "DejaVu Serif",
@@ -26,6 +27,9 @@
     "flagEnableCaliResultsOutput": true,
     "flagEnableResultsOutput": true,
     "flagEnableDataVisualization": false,
+    "flagEnableDataVisualization24h": false,
+    "flagSaveProfiles": true,
+    "flagPlotLastProfilesOnly": false,
     "flagDebugOutput": false,
     "flagReduceMATLABToolboxDependence": false,
     "flagSendNotificationEmail": false,
