@@ -1989,15 +1989,18 @@ class PicassoProc:
             - Finish docstring.
             - Is this function necessary?
         """
-        
+
         lower_overlap = np.array(self.polly_config_dict['heightFullOverlap'])
-        reference_search_range_355_total_FR = [int(lower_overlap[self.flag_355_total_FR][0]), self.polly_config_dict['maxDecomHeight355']]
-        reference_search_range_532_total_FR = [int(lower_overlap[self.flag_532_total_FR][0]), self.polly_config_dict['maxDecomHeight532']]
-        reference_search_range_1064_total_FR = [int(lower_overlap[self.flag_1064_total_FR][0]), self.polly_config_dict['maxDecomHeight1064']]
-    
-        self.polly_config_dict['reference_search_range_355_total_FR'] = reference_search_range_355_total_FR
-        self.polly_config_dict['reference_search_range_532_total_FR'] = reference_search_range_532_total_FR
-        self.polly_config_dict['reference_search_range_1064_total_FR'] = reference_search_range_1064_total_FR
+
+        if any(self.flag_355_total_FR):
+            reference_search_range_355_total_FR = [int(lower_overlap[self.flag_355_total_FR][0]), self.polly_config_dict['maxDecomHeight355']]
+            self.polly_config_dict['reference_search_range_355_total_FR'] = reference_search_range_355_total_FR
+        if any(self.flag_532_total_FR):
+            reference_search_range_532_total_FR = [int(lower_overlap[self.flag_532_total_FR][0]), self.polly_config_dict['maxDecomHeight532']]
+            self.polly_config_dict['reference_search_range_532_total_FR'] = reference_search_range_532_total_FR
+        if any(self.flag_1064_total_FR):
+            reference_search_range_1064_total_FR = [int(lower_overlap[self.flag_1064_total_FR][0]), self.polly_config_dict['maxDecomHeight1064']]
+            self.polly_config_dict['reference_search_range_1064_total_FR'] = reference_search_range_1064_total_FR
 
 
 #    def __str__(self):
