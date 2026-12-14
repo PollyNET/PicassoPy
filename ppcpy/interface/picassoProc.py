@@ -108,6 +108,7 @@ class PicassoProc:
         self.pol_cali = {}
         self.LC = {}
         self.wv_cali = {}
+        self.etaused = {}
 
 
     def mdate_filename(self) -> str:
@@ -740,8 +741,11 @@ class PicassoProc:
         self.pol_cali['default'] = polarization.loadDefaults(self, **defaults)
 
         # Select optimal DCs
-        self.etaused = select.single_best(self.pol_cali['default'], 'eta', 'eta_std', 'method', relative=True) |\
-                       select.single_best(all_D90_pol_calis, 'eta', 'eta_std', 'method', relative=True)
+        # etaused has to be updated not overwritten
+        self.etaused.update(
+            select.single_best(self.pol_cali['default'], 'eta', 'eta_std', 'method', relative=True) |\
+            select.single_best(all_D90_pol_calis, 'eta', 'eta_std', 'method', relative=True)
+        )
 
         # Check if default DCs were used
         defaultDCsUsed = [ch for ch in self.etaused if self.etaused[ch]['method'] == 'default']
@@ -881,7 +885,88 @@ class PicassoProc:
             else:
                 logging.critical(f"{variable} is NOT in data_cube.retrievals_highres")
                 raise ValueError(f"Could not locate variable '{variable}'.")
+
                 
+    def polarizationCaliOuterFOV(
+        self, db_path:str=None, 
+        collect_debug:bool=False, collect_vars_plot=False,
+        store_debug:bool=False):
+        """transfer the inner FOV depol calibration to the outer FOV
+        
+        
+        Parameters
+        ---------- 
+        db_path : str, optional
+            Path to calibration constant database. If ``db_path`` is ``None``
+            and config variable ``flagUsePreviousDepolCali`` is enabled,
+            a standard path is constructed from the config variable
+            ``calibrationDB``. Default is ``None``.
+        collect_debug : bool, optional
+            If True, collects debug information. Default is False.
+        collect_vars_plot : bool, optional
+            If True, collect the variables for the diagnostics plot. Default is False.
+        
+        Attributes
+        ----------
+        self.pol_cali['transfer' & 'transfer_db'] : dict
+            All retrieved and read transfer depol calibration constants
+        self.etaused : dict
+            Added the respective depolariztion constant.
+        
+        """
+
+        if store_debug:
+            collect_debug = True
+        
+        out, debug = polarization.calibrateOuterFOV(
+            self, collect_debug=collect_debug, collect_vars_plot=collect_vars_plot
+        )
+        self.pol_cali['transfer'] = out
+        all_transfer_pol_cali = self.pol_cali['transfer'].copy()
+
+        if self.polly_config_dict['flagUsePreviousDepolCali']:
+            if db_path is None:
+                base_dir = Path(self.picasso_config_dict['results_folder'])
+                db_path = base_dir.joinpath(self.device, self.polly_config_dict['calibrationDB'])
+            logging.info(f"Loading Depol calibration constants from database: {db_path}")
+            table_name = 'depol_calibration_constant'
+            ts_interval = self.retrievals_highres['time'][0], self.retrievals_highres['time'][-1]
+            db_table = sql_db.get_from_sql_db(
+                db_path=db_path,
+                table_name=table_name,
+                ts_interval=ts_interval,
+                ts_delta=self.polly_config_dict['TimeInterval4LoadingDBCC']
+            )
+            if 'transfer_db' in db_table:
+                self.pol_cali['transfer_db'] = db_table['transfer_db']
+
+                # Combine retrieved and database D90 DCs
+                for ch in self.pol_cali['transfer_db'].keys():
+                    all_transfer_pol_cali[ch] = all_transfer_pol_cali.get(ch, []) \
+                        + self.pol_cali['transfer_db'][ch]
+        
+        # etaused has to be updated not overwritten
+        self.etaused.update(
+            select.single_best(all_transfer_pol_cali, 'eta', 'eta_std', 'method', relative=False))
+        
+        if store_debug:
+            keep = ['eta', 'eta_std', 'time_start', 'time_end', 'method', 'Hr', 'Hr_fixed', 'rmse', 'median_ratio']
+
+            debug_reduced = {
+                '532_DFOV': [{k: o[k] for k in keep if k in o} for o in debug]
+            }
+
+            sql_db.simple_write_db(
+                f"{self.device}/{self.device}_DFOV_more_vars.db",
+                "eta_retrieval",
+                debug_reduced
+            )
+
+
+        if collect_debug:
+            return debug
+        else:
+            return None
 
     def loadMeteo(self):
         """Load meteorological data.
@@ -1731,10 +1816,10 @@ class PicassoProc:
 
             Keys
             ----
-            attBsc_{wv}\_{t}\_{tel} : ndarray
-                High resolution (time, height) attenuated backscatter at channel {wv}\_{t}\_{tel}.
-            attBsc_{wv}\_{t}\_OC : ndarray
-                High resolution (time, height) overlap corrected attenuated backscatter at channel {wv}\_{t}\_FR.
+            attBsc_{wv}_{t}_{tel} : ndarray
+                High resolution (time, height) attenuated backscatter at channel {wv}_{t}_{tel}.
+            attBsc_{wv}_{t}_OC : ndarray
+                High resolution (time, height) overlap corrected attenuated backscatter at channel {wv}_{t}_FR.
         """
 
         # for now try with mutable state in data_cube
@@ -1777,7 +1862,7 @@ class PicassoProc:
             Keys
             ----
             wvmr_{wv}_{tel} : ndarray
-                High resolution (time, height) water vapor mixing ratio fro channel {wv}\_{tel}.
+                High resolution (time, height) water vapor mixing ratio fro channel {wv}_{tel}.
         """
 
         logging.info("2D water vapor mixing ratio retrieval ...")
@@ -1794,15 +1879,15 @@ class PicassoProc:
 
             Keys
             ----
-            quasiBscV1_{wv}\_{t}\_{tel} : ndarray
+            quasiBscV1_{wv}_{t}_{tel} : ndarray
                 Quasi version 1 particle backscatter at channel `{wv}_{t}_{tel}`.
-            quasiExtV1_{wv}\_{t}\_{tel} : ndarray
+            quasiExtV1_{wv}_{t}_{tel} : ndarray
                 Quasi version 1 particle extinction at channel `{wv}_{t}_{tel}`.
-            quasiVdrV1_{wv}\_{t}\_{tel} : ndarray
+            quasiVdrV1_{wv}_{t}_{tel} : ndarray
                 Quasi version 1 volume depolarization ratio at channel `{wv}_{t}_{tel}`. (usally `wv =532`).
-            quasiPdrV1_{wv}\_{t}\_{tel} : ndarray
+            quasiPdrV1_{wv}_{t_{tel} : ndarray
                 Quasi version 1 particle depolarization ratio at channel `{wv}_{t}_{tel}`. (usally `wv =532`).
-            quasiAEV1_{wv1}\_{wv2} : ndarray
+            quasiAEV1_{wv1}_{wv2} : ndarray
                 Quasi version 1 Angstroem exponent between two wavelengets `wv1` and `wv2`.
             tcMaskV1 : ndarray
                 Classification mask version 1 (time x height).
@@ -1847,15 +1932,15 @@ class PicassoProc:
 
             Keys
             ----
-            quasiBscV2_{wv}\_{t}\_{tel} : ndarray
+            quasiBscV2_{wv}_{t}_{tel} : ndarray
                 Quasi version 2 particle backscatter at channel `{wv}_{t}_{tel}`.
-            quasiExtV2_{wv}\_{t}\_{tel} : ndarray
+            quasiExtV2_{wv}_{t}_{tel} : ndarray
                 Quasi version 2 particle extinction at channel `{wv}_{t}_{tel}`.
-            quasiVdrV2_{wv}\_{t}\_{tel} : ndarray
+            quasiVdrV2_{wv}_{t}_{tel} : ndarray
                 Quasi version 2 volume depolarization ratio at channel `{wv}_{t}_{tel}`. (usally `wv =532`).
-            quasiPdrV2_{wv}\_{t}\_{tel} : ndarray
+            quasiPdrV2_{wv}_{t}_{tel} : ndarray
                 Quasi version 2 particle depolarization ratio at channel `{wv}_{t}_{tel}`. (usally `wv =532`).
-            quasiAEV2_{wv1}\_{wv2} : ndarray
+            quasiAEV2_{wv1}_{wv2} : ndarray
                 Quasi version 2 Angstroem exponent between two wavelengets `wv1` and `wv2`.
             tcMaskV2 : ndarray
                 Classification mask version 2 (time x height).
