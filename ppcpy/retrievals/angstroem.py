@@ -10,7 +10,7 @@ def smooth_signal(signal:np.ndarray, window_len:int) -> np.ndarray:
     
     Parameters
     ----------
-    singal : ndarray
+    signal : ndarray
         Signal to be smooth.
     window_len : int
         Width of the applied uniform filter.
@@ -32,7 +32,7 @@ def smooth_signal(signal:np.ndarray, window_len:int) -> np.ndarray:
 
 
 def ae_cldFreeGrps(data_cube, ret_prof_name:str, collect_debug:bool=False) -> dict:
-    """Run Angstroem retrieval for each cloud free region.
+    """Run Ångström retrieval for each cloud free region.
 
     Convention for now to store the AE in the channel of the lower of the two wavelengths
 
@@ -79,7 +79,6 @@ def ae_cldFreeGrps(data_cube, ret_prof_name:str, collect_debug:bool=False) -> di
                 flag = (f'aer{prod}' in opt_profiles[i][ch1]) and (f'aer{prod}' in opt_profiles[i][ch2])
             else:
                 flag = False
-            # print(prod, wv1, wv2, tel, opt_profiles[i].keys(), ' -> ', flag)
 
             if flag:
                 logging.info(f"Channels: {ch1}, {ch2}. Product: {prod}.")
@@ -91,8 +90,7 @@ def ae_cldFreeGrps(data_cube, ret_prof_name:str, collect_debug:bool=False) -> di
                     param2=opt_profiles[i][ch2][f'aer{prod}'],
                     param2_std=opt_profiles[i][ch2][f'aer{prod}Std'],
                     wavelength1=wv1, wavelength2=wv2,
-                    # smooth_window=config_dict[f"smoothWin_{retrieval}{'_'+tel if tel=='NR' else ''}_{wv2}"]
-                    smooth_window=1 # Hard Coded!
+                    smooth_window=config_dict[f"smoothWin_{retrieval}{'_'+tel if tel=='NR' else ''}_{wv2}"]
                 )
 
                 opt_profiles[i][ch1][f'AE_{prod}_{wv1}_{wv2}'] = ae
@@ -131,13 +129,11 @@ def calc_ae(param1:np.ndarray, param1_std:np.ndarray, param2:np.ndarray, param2_
 
     Notes
     -----
-    .. TODO:: Should the ratio be smoothed or not?? If we do not smooth the ratio then why are we
-    considering the smoothing window in the error calculations??
     
     **History**
 
     - 2021-05-31: first edition by Zhenping
-
+    - xxxx-xx-xx: Translated to python
     
     Examples
     --------
