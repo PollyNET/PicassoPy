@@ -53,9 +53,9 @@ def run_cldFreeGrps(data_cube, signal:str='TCor', heightFullOverlap:list=None, n
     -----
     .. TODO::
         - sigma_angstroem and MC_count are hardcoded. Can this be automated?
-        - in raman_ext calulations we use a different hard coded MC_count than the global parameter.
+        - in raman_ext calculations we use a different hard coded MC_count than the global parameter.
         - Should sigBGCor, sigTCor or RCS be used for the Raman retrievals? RCS dampens the effect form
-          the wrong first bin and makes the profile more straight, insted of s-shaped, in the lower bins.
+          the wrong first bin and makes the profile more straight, instead of s-shaped, in the lower bins.
         - use flag367Off and flag607Off to give warnings or error if the channels are on less then X%of the 
           time during a cloud free segment.
         - Add flag for nighttime measurements.
@@ -96,12 +96,12 @@ def run_cldFreeGrps(data_cube, signal:str='TCor', heightFullOverlap:list=None, n
             if np.any(data_cube.gf(wv, t, tel)) and np.any(data_cube.gf(wv_r, t_r, tel_r)):
                 logging.info(f"Channels: {wv}, {t}, {tel} | {wv_r}, {t_r}, {tel_r} raman.")
 
-                # Check availability of Raman channel during retireval priod
+                # Check availability of Raman channel during retrieval period
                 if data_cube.retrievals_profile[f'mask{wv_r}Off'][i] > 0:
-                    logging.warning(f"Channel {wv_r} {t_r} {tel_r} was not opertional {data_cube.retrievals_profile[f'mask{wv_r}Off'][i]*100:.2f}% of the profile retrieval period.")
+                    logging.warning(f"Channel {wv_r} {t_r} {tel_r} was not operational {data_cube.retrievals_profile[f'mask{wv_r}Off'][i]*100:.2f}% of the profile retrieval period.")
                      # .. TODO:: add this information to a quality flag for the profile based on how long wv_r was unoperational.
-                    if data_cube.retrievals_profile[f'mask{wv_r}Off'][i] > 0.5: # <-- .. TODO:: decide on a treshold for skipping the channel processing.
-                        logging.warning('Skipping Raman retrival for this channel.')
+                    if data_cube.retrievals_profile[f'mask{wv_r}Off'][i] > 0.5: # <-- .. TODO:: decide on a threshold for skipping the channel processing.
+                        logging.warning('Skipping Raman retrieval for this channel.')
                         continue
 
                 # .. TODO:: add flag for nighttime measurements?
