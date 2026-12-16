@@ -967,6 +967,9 @@
 			    },
                             "WVMR": {
                                                  "parameter":"wvmr_407_FR"
+                            },
+                            "RH": {
+                                                 "parameter":"rh_407_FR"
                             }
 		}
   }
