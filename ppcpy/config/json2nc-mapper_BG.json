@@ -143,6 +143,23 @@
         "comment": ""
       }
     },
+     "BG_460_total_FR": {
+      "dtype": "f8",
+      "shape": [
+        "time"
+      ],
+      "data": null,
+      "_FillValue": -999999999,
+      "attributes": {
+        "unit": "a.u.",
+        "unit_html": "a.u.",
+        "long_name": "background FR_460nm",
+        "standard_name": "BG_FR_460nm",
+        "plot_range": "0., 50.",
+        "plot_scale": "linear",
+        "comment": ""
+      }
+    },
     "BG_532_total_FR": {
       "dtype": "f8",
       "shape": [
@@ -478,6 +495,23 @@
         "unit_html": "a.u.",
         "long_name": "background FR_407nm",
         "standard_name": "BG_upper_FR_407nm",
+        "plot_range": "0., 50.",
+        "plot_scale": "linear",
+        "comment": ""
+      }
+    },
+    "BG_upper_460_total_FR": {
+      "dtype": "f8",
+      "shape": [
+        "time"
+      ],
+      "data": null,
+      "_FillValue": -999999999,
+      "attributes": {
+        "unit": "a.u.",
+        "unit_html": "a.u.",
+        "long_name": "background FR_460nm",
+        "standard_name": "BG_upper_FR_460nm",
         "plot_range": "0., 50.",
         "plot_scale": "linear",
         "comment": ""
