@@ -711,12 +711,17 @@ def saturation_vapor_pressure(temperature:float|np.ndarray) -> float|np.ndarray:
     Murphy, D. M. and Koop, T. (2005): Review of the vapour pressures of ice
     and supercooled water for atmospheric applications, Q. J. R. Meteorol.
     Soc., 131, 1539-1565, Eq. 10, doi:10.1256/qj.04.94
+    
+    Notes
+    -----
 
     **History**
 
     - 2026-03-06: First edition by Radenz, using formula by Davis (1992)
     - 2026-12-16: changed to formula by Murphy and Koop (2005), Eq. 10, by Jakob
+
     """
+    
     T = temperature
     ln_E = (54.842763 - 6763.22 / T - 4.210 * np.log(T) + 0.000367 * T
             + np.tanh(0.0415 * (T - 218.8))
