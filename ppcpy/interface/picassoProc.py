@@ -1851,27 +1851,22 @@ class PicassoProc:
         )
 
 
-    def wvmr_rh(self):
-        """High resolution water vapor mixing ratio and relative humidity.
+    def wvmr(self):
+        """High resolution water vapor mixing ratio.
         
         Attributes
         ----------
         self.retrieval_highres : dict
-            With water vapor mixing ratio and relative humidity.
+            With water vapor mixing rato.
 
             Keys
             ----
             wvmr_{wv}_{tel} : ndarray
-                High resolution (time, height) water vapor mixing ratio for channel {wv}_{tel}.
-            rh_{wv}_{tel} : ndarray
-                High resolution (time, height) relative humidity for channel {wv}_{tel}.
+                High resolution (time, height) water vapor mixing ratio fro channel {wv}_{tel}.
         """
 
         logging.info("2D water vapor mixing ratio retrieval ...")
         highres.wvmr_2d(self)
-
-        logging.info("2D relative humidity retrieval ...")
-        highres.rh_2d(self)
 
 
     def quasiV1(self):

@@ -5,7 +5,6 @@ import numpy as np
 import ppcpy.qc.transCor as transCor
 import ppcpy.retrievals.depolarization as depolarization
 import ppcpy.misc.helper as helper
-import ppcpy.misc.molecular as molecular
 import logging
 
 from scipy.interpolate import interp1d
@@ -154,7 +153,7 @@ def wvmr_2d(data_cube):
 
     Notes
     -----
-
+    .. TODO:: Save highres wvmr data to .nc file
 
     **History**
 
@@ -209,50 +208,3 @@ def wvmr_2d(data_cube):
         wvmr[(quality_mask_387 != 0) | (quality_mask_407 != 0)] = np.nan
 
     data_cube.retrievals_highres[f"wvmr_407_{tel}"] = wvmr
-
-
-def rh_2d(data_cube):
-    """Relative Humidity.
-    
-    Parameters
-    ----------
-    data_cube : object
-        Main PicassoProc object.
-    
-    Attributes
-    ----------
-    data_cube.retrievals_highres[f"rh_407_FR"] : ndarray
-        Time-height relative humidity at 407 nm FR.
-
-    Notes
-    -----
-    .. TODO:: Save highres rh data to .nc file
-
-    **History**
-
-    - 2026-12-16: First edition by Jakob
-
-    """
-
-    tel = 'FR' # Only applied for far-range channels.
-
-    wvmr = data_cube.retrievals_highres[f'wvmr_407_{tel}']  # [g/kg]
-
-    # interpolation T [K] and p [Pa > hPa] 
-    temperature = interp1d(
-        data_cube.met.ds['time'].values.astype('datetime64[s]').astype(int),
-        data_cube.met.ds['temperature'].values, axis=0)(
-    data_cube.retrievals_highres['time64'].astype('datetime64[s]').astype(int))
-
-    pressure = interp1d(
-        data_cube.met.ds['time'].values.astype('datetime64[s]').astype(int),
-        data_cube.met.ds['pressure'].values, axis=0)(
-    data_cube.retrievals_highres['time64'].astype('datetime64[s]').astype(int)) / 100
-
-    # saturation vapor pressure over liquid
-    E = molecular.saturation_vapor_pressure(temperature)
-
-    # relative humidity
-    rh = 100 * wvmr * pressure / ((622 + wvmr) * E)
-
-    data_cube.retrievals_highres[f"rh_407_{tel}"] = rh
