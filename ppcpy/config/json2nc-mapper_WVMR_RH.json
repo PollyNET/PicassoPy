@@ -107,7 +107,7 @@
         "retrieving_info": {
             "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "g/kg", "method": "__WVCused[407_FR][method]"}
             },
-        "comment": "flagCalibrated: yes; Calibration instrument: RPG-Radiometer Physics HATPRO; Number of successful calibration: 4;"
+        "comment": "flagCalibrated: yes; Calibration instrument: Model;"
       }
     },
     "uncertainty_WVMR": {
@@ -128,7 +128,7 @@
         "retrieving_info": {
             "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "g/kg", "method": "__WVCused[407_FR][method]"}
             },
-        "comment": "flagCalibrated: yes; Calibration instrument: RPG-Radiometer Physics HATPRO; Number of successful calibration: 4;"
+        "comment": "flagCalibrated: yes; Calibration instrument: Model;"
       }
     },
     "RH": {
@@ -149,7 +149,7 @@
         "retrieving_info": {
             "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "", "method": "__WVCused[407_FR][method]"}
             },
-        "comment": "flagCalibrated: yes; Calibration instrument: RPG-Radiometer Physics HATPRO; Number of successful calibration: 4;"
+        "comment": "flagCalibrated: yes; Calibration instrument: Model;"
       }
     },
     "uncertainty_RH": {
@@ -170,7 +170,7 @@
         "retrieving_info": {
             "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "", "method": "__WVCused[407_FR][method]"}
             },
-        "comment": "flagCalibrated: yes; Calibration instrument: RPG-Radiometer Physics HATPRO; Number of successful calibration: 4;"
+        "comment": "flagCalibrated: yes; Calibration instrument: Model;"
       }
     }
   }

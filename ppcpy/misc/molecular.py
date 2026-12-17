@@ -708,6 +708,9 @@ def saturation_vapor_pressure(temperature:float|np.ndarray) -> float|np.ndarray:
     Moist Air (1981/91), Metrologia, 29, 67-70,
     doi:10.1088/0026-1394/29/1/008
 
+    Binietoglou, I. and Siomos, N. (2021): lidar_molecular (software)
+    url: https://gitlab.com/ioannis_binietoglou/lidar_molecular/-/tree/34948d83d0d6c1b52f71f9d58685a8e803011543/
+
     Murphy, D. M. and Koop, T. (2005): Review of the vapour pressures of ice
     and supercooled water for atmospheric applications, Q. J. R. Meteorol.
     Soc., 131, 1539-1565, Eq. 10, doi:10.1256/qj.04.94
@@ -717,7 +720,7 @@ def saturation_vapor_pressure(temperature:float|np.ndarray) -> float|np.ndarray:
 
     **History**
 
-    - 2026-03-06: First edition by Radenz, using formula by Davis (1992)
+    - 2024-12-03: First edition based on ideas from Binietoglou (2021) and Davis (1992)
     - 2026-12-16: changed to formula by Murphy and Koop (2005), Eq. 10, by Jakob
 
     """
