@@ -150,7 +150,7 @@ def pollyDisplay_profile(nc_dict_profile,profile_translator,profilename,config_d
     for element in range(len(var_ls)):
         param = profile_translator[profilename]["var_name_ls"][element]
         if not param in nc_dict_profile.keys():
-            print(f'{param} not in nc_dict')
+            #print(f'{param} not in nc_dict')
             continue
         retrieving_info = json.loads(nc_dict_profile[param]['attributes']['retrieving_info'])
         if profilename == 'Ext_Klett':
@@ -1081,7 +1081,7 @@ def pollyDisplay_profile_summary(nc_dict_profile,nc_dict_profile_NR,config_dict,
             if p == None:
                 continue
             if p not in nc_dict_profile.keys():
-                print(f'{p} not in nc_dict')
+                #print(f'{p} not in nc_dict')
                 continue
             label=f'{p}_FR'
             if parameter == 'angstroem':
@@ -1755,7 +1755,7 @@ def pollyDisplay_profile_summary_meteo(nc_dict_profile,config_dict,polly_conf_di
             if p == None:
                 continue
             if p not in nc_dict_profile.keys():
-                print(f'{p} not in nc_dict')
+                #print(f'{p} not in nc_dict')
                 continue
             label=f'model {p}'
             if parameter == 'pressure':

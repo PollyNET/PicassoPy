@@ -229,7 +229,7 @@ def pollyDisplayAttnBsc(nc_dict, config_dict, polly_conf_dict, saveFolder, wavel
     ATT_BETA[ATT_BETA < 0] = np.nan
     #ATT_BETA = np.ma.masked_invalid(ATT_BETA)       # NaNs → Mask
     ## set color of nan-values
-    cmap.set_bad(color='black')
+    cmap.set_bad(color='dimgray')
 
 
     print(f"plotting {plotfile} ... ")
@@ -614,7 +614,7 @@ def pollyDisplayATT_BSC_cloudinfo(nc_dict, nc_dict_cloudinfo, config_dict, polly
     # define the colormap
     cmap = load_colormap(name=colormap_basic)
     ## set color of nan-values
-    cmap.set_bad(color='black')
+    cmap.set_bad(color='dimgray')
 
     print(f"plotting {plotfile} ... ")
     # display attenuate backscatter
@@ -867,7 +867,7 @@ def pollyDisplayVDR(nc_dict,config_dict,polly_conf_dict,saveFolder, wavelength,d
     #cmap =copy.copy(plt.cm.get_cmap(colormap_basic))
     VDR = downsample_nearest(VDR, factor=4)
     ## set color of nan-values
-    cmap.set_bad(color='black')
+    cmap.set_bad(color='dimgray')
 
     print(f"plotting {plotfile} ... ")
     # display attenuate backscatter
@@ -1093,7 +1093,7 @@ def pollyDisplayWVMR(nc_dict,config_dict,polly_conf_dict,saveFolder,donefilelist
     ## set color of nan-values
     WVMR = downsample_nearest(WVMR, factor=4)
     ## set color of nan-values
-    cmap.set_bad(color='black')
+    cmap.set_bad(color='dimgray')
 
     print(f"plotting {plotfile} ... ")
     # display attenuate backscatter
@@ -1556,7 +1556,7 @@ def pollyDisplayRH(nc_dict,config_dict,polly_conf_dict,saveFolder,donefilelist_d
     #import copy
     #cmap =copy.copy(plt.cm.get_cmap(colormap_basic))
     ## set color of nan-values
-    cmap.set_bad(color='black')
+    cmap.set_bad(color='dimgray')
 
     print(f"plotting {plotfile} ... ")
     # display attenuate backscatter
@@ -1792,7 +1792,7 @@ def pollyDisplayTargetClass(nc_dict,config_dict, polly_conf_dict, saveFolder, c_
     # define the colormap
 #    cmap = load_colormap(name=colormap_basic)
     ## set color of nan-values
-    #cmap.set_bad(color='black')
+    #cmap.set_bad(color='dimgray')
     matrix= downsample_nearest(matrix, factor=4)
     cmap.set_bad(color='white')
 
@@ -2124,7 +2124,7 @@ def pollyDisplayQR(nc_dict,config_dict, polly_conf_dict, saveFolder, q_param, q_
     #cmap =copy.copy(plt.cm.get_cmap(colormap_basic))
     matrix= downsample_nearest(matrix, factor=4)
     ## set color of nan-values
-    cmap.set_bad(color='black')
+    cmap.set_bad(color='dimgray')
 
     print(f"plotting {plotfile} ... ")
     # display attenuate backscatter
@@ -2516,7 +2516,7 @@ def pollyDisplay_preprocessed(nc_dict, config_dict, polly_conf_dict, saveFolder,
 #    import copy
 #    cmap =copy.copy(plt.cm.get_cmap(colormap_basic))
     ## set color of nan-values
-    cmap.set_bad(color='black')
+    cmap.set_bad(color='dimgray')
 
     print(f"plotting {plotfile} ... ")
     # display attenuate backscatter
