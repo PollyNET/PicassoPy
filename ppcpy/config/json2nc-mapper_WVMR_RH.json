@@ -105,9 +105,9 @@
         "plot_range": "0.0, 50.0",
         "plot_scale": "linear",
         "retrieving_info": {
-            "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "g/kg", "method":"__WVCused[407_FR][method]"}
+            "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "g/kg", "method": "__WVCused[407_FR][method]"}
             },
-        "comment": "flagCalibrated: yes; Calibration instrument: RPG-Radiometer Physics HATPRO; Number of successful calibration: 4;"
+        "comment": "flagCalibrated: yes; Calibration instrument: Model;"
       }
     },
     "uncertainty_WVMR": {
@@ -126,9 +126,51 @@
         "plot_range": "0.0, 5.0",
         "plot_scale": "linear",
         "retrieving_info": {
-            "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "g/kg", "method":"__WVCused[407_FR][method]"}
+            "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "g/kg", "method": "__WVCused[407_FR][method]"}
             },
-        "comment": "flagCalibrated: yes; Calibration instrument: RPG-Radiometer Physics HATPRO; Number of successful calibration: 4;"
+        "comment": "flagCalibrated: yes; Calibration instrument: Model;"
+      }
+    },
+    "RH": {
+      "dtype": "f8",
+      "shape": [
+        "time",
+        "height"
+      ],
+      "data": null,
+      "_FillValue": -999999999,
+      "attributes": {
+        "unit": "%",
+        "unit_html": "%",
+        "long_name": "relative humidity",
+        "standard_name": "RH",
+        "plot_range": "0.0, 100.0",
+        "plot_scale": "linear",
+        "retrieving_info": {
+            "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "", "method": "__WVCused[407_FR][method]"}
+            },
+        "comment": "flagCalibrated: yes; Calibration instrument: Model;"
+      }
+    },
+    "uncertainty_RH": {
+      "dtype": "f8",
+      "shape": [
+        "time",
+        "height"
+      ],
+      "data": null,
+      "_FillValue": -999999999,
+      "attributes": {
+        "unit": "%",
+        "unit_html": "%",
+        "long_name": "absolute error of the relative humidity",
+        "standard_name": "uncertainty_RH",
+        "plot_range": "0.0, 10.0",
+        "plot_scale": "linear",
+        "retrieving_info": {
+            "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "", "method": "__WVCused[407_FR][method]"}
+            },
+        "comment": "flagCalibrated: yes; Calibration instrument: Model;"
       }
     }
   }

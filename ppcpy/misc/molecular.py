@@ -686,22 +686,51 @@ def rho_atmosphere(wavelength:float, C:float, p_e:float|np.ndarray,
     return rho
 
 
-def saturation_vapor_pressure(temperature:float):
-    """Saturation vapor pressure of water of moist air.
+def saturation_vapor_pressure(temperature:float|np.ndarray) -> float|np.ndarray:
+    """Saturation vapor pressure over liquid water.
+
+    Valid for temperatures between 123 and 332 K, following
+    Murphy and Koop (2005).
     
     Parameters
     ----------
-    temperature : float
+    temperature : float or ndarray
         Atmospheric temperature [K].
     
     Returns
     -------
-    E : float
-        Saturation vapor pressure [hPa].
+    E : float or ndarray
+        Saturation vapor pressure over liquid water [hPa].
+
+    References
+    ----------
+    Davis, R. S. (1992): Equation for the Determination of the Density of
+    Moist Air (1981/91), Metrologia, 29, 67-70,
+    doi:10.1088/0026-1394/29/1/008
+
+    Binietoglou, I. and Siomos, N. (2021): lidar_molecular (software)
+    url: https://gitlab.com/ioannis_binietoglou/lidar_molecular/-/tree/34948d83d0d6c1b52f71f9d58685a8e803011543/
+
+    Murphy, D. M. and Koop, T. (2005): Review of the vapour pressures of ice
+    and supercooled water for atmospheric applications, Q. J. R. Meteorol.
+    Soc., 131, 1539-1565, Eq. 10, doi:10.1256/qj.04.94
+    
+    Notes
+    -----
+
+    **History**
+
+    - 2024-12-03: First edition based on ideas from Binietoglou (2021) and Davis (1992)
+    - 2026-12-16: changed to formula by Murphy and Koop (2005), Eq. 10, by Jakob
+
     """
+    
     T = temperature
-    E = np.exp(1.2378847e-5 * T**2 - 1.9121316e-2 * T + 33.93711047 - 6343.1645 / T) / 100
-    return E
+    ln_E = (54.842763 - 6763.22 / T - 4.210 * np.log(T) + 0.000367 * T
+            + np.tanh(0.0415 * (T - 218.8))
+            * (53.878 - 1331.22 / T - 9.44523 * np.log(T) + 0.014025 * T))
+    E = np.exp(ln_E) / 100
+    return E  
 
 
 def sigma_rayleigh(wavelength:float, pressure:float|np.ndarray, temperature:float|np.ndarray, 
