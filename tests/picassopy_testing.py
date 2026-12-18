@@ -285,7 +285,7 @@ data_cube.estQualityMask()
 data_cube.wvmr()
 
 ## saving high-resolution retrievals
-write2nc_file(data_cube=data_cube, prod_ls=["att_bsc", "NR_att_bsc", "OC_att_bsc", "vol_depol"])
+write2nc_file(data_cube=data_cube, prod_ls=["att_bsc", "NR_att_bsc", "OC_att_bsc", "vol_depol", "WVMR_RH"])
 
 ## Calculating Quasi retrievals and target classification
 data_cube.quasiV1()

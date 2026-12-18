@@ -6,7 +6,7 @@ import xarray as xr
 from scipy.interpolate import interp1d
 
 
-def spread(data_cube):
+def spread(data_cube) -> dict:
     """Select the correct overlap method, spread the profiles to 2d for each wavelength.
     
     design decision for now:
@@ -54,12 +54,12 @@ def spread(data_cube):
         olMode = 'file'
     elif config_dict['overlapCorMode'] == 2:
         if config_dict['overlapCalMode'] == 1:
-            logging.info("overlapCorMode = 2, overlapCalMode = 1 --> using overlap function calculated thorugh the FRNR-method.")
+            logging.info("overlapCorMode = 2, overlapCalMode = 1 --> using overlap function calculated through the FRNR-method.")
             logging.warning("FRNR calculated overlap functions may be unstable.")
             olMode = 'frnr'
-            logging.warning("The frnr overlap calulations are very unstable.")
+            logging.warning("The frnr overlap calculations are very unstable.")
         elif config_dict['overlapCalMode'] == 2:
-            logging.info("overlapCorMode = 2, overlapCalMode = 2 --> using overlap function calculated thorugh the Raman-method.")
+            logging.info("overlapCorMode = 2, overlapCalMode = 2 --> using overlap function calculated through the Raman-method.")
             olMode = 'raman'
     elif config_dict['overlapCorMode'] == 3:
         logging.critical('overlapCorMode 3 not implemented, see docstring for further information')
@@ -85,7 +85,7 @@ def spread(data_cube):
 
         if len(olFuncs) > 1:
             ## Use different overlap function for different times, centered around theire cloud free period.
-            logging.info(f"Using time-varying ovrlap function for channel for channel: {channel.replace('_', ' ')}.")
+            logging.info(f"Using time-varying overlap function for channel for channel: {channel.replace('_', ' ')}.")
             olFunc_2d = np.zeros((2*len(olFuncs), height.shape[0]))
 
             ## Set the estimated overlap profiles to the beginning and end of the profile
@@ -112,7 +112,7 @@ def spread(data_cube):
     return ret
 
 
-def apply_cube(data_cube):
+def apply_cube(data_cube) -> tuple:
     """Apply overlap function to 2d (time, height) signal.
     
     Parameters
@@ -131,27 +131,32 @@ def apply_cube(data_cube):
     
     Notes
     -----
-    - Shoud we apply the overlap correction on the GHK-Transmission corrected signal or the Background Corrrected signal??
-        Currentlly we are using a wired mix here. sigOLCor is inintialized with the sigTCor but the correction is applied 
-        based on the sigBGCor. The correction to the BG is alwaysed based on the BGTCor.
-    - Also, in highres the GHK-Transmission correction is again applied on sigOLCor before the OC_attBsc is calculated.
+    If no overlap functions were retrieved, a value of O(R) = 1 will be used. 
+
+    Should we apply the overlap correction on the GHK-Transmission corrected signal or the Background Corrected signal??
+        Currently we are using a wired mix here. sigOLCor is initialized with the sigTCor but the correction is applied 
+        based on the sigBGCor. The correction to the BG is always based on the BGTCor.
+    
+    Also, in highres the GHK-Transmission correction is again applied on sigOLCor before the OC_attBsc is calculated.
 
     .. TODO:: At times the retrieved overlap function is outside the range [0, 1], the values of the function should 
-              be checked and corrected before applying. Currnetly only values less then 0.07 are corrected (set to NaN).
+              be checked and corrected before applying. Currently only values less then 0.07 are corrected (set to NaN).
 
-    .. TODO:: This function could be easaly vectorized by cunstructing all the 2d overlap function into a 3d Matrix / Tensor
+    .. TODO:: This function could be easily vectorized by constructing all the 2d overlap function into a 3d Matrix / Tensor
               Channels that do not have overlap function can be replaced by ones. This alongside the use of alternative overlap
-              functions (using 355 insted of 386 etc.) can be handled in the construction of the 3d Matrix / Tensor. 
+              functions (using 355 instead of 386 etc.) can be handled in the construction of the 3d Matrix / Tensor. 
               Then the correction itself can be applied like this: sigOLCor = sigTCor / olFunc_3d
 
     ** History **
 
     - xxxx-xx-xx: First edition by ...
     - xxxx-xx-xx: Translated to python.
+    - 2026-12-16: Fixed default overlap value ( O(R) = 1 ).
 
     """
     
     height = data_cube.retrievals_highres['range']
+    time = data_cube.retrievals_highres['time64']
     config_dict = data_cube.polly_config_dict
     # .. TODO:: why are we using sigTCor as the basis when we update it with the sigBGCor is used to apply the correction??
     sigOLCor = data_cube.retrievals_highres['sigTCor'].copy() 
@@ -185,13 +190,13 @@ def apply_cube(data_cube):
                 olFunc = overlap2d[f"{alt_wv[wv]}_total_FR"]
             else:
                 logging.warning(f"No overlap function found for channel {wv} total FR. Using O(R) = 1.")
-                olFunc = 1
-
+                olFunc = np.ones((len(time), len(height)), dtype=float)
+ 
             ## Check and correct low / negative values
             idxOL = np.argmax(olFunc > 0.07, axis=1)
             olFunc[olFunc < 0.07] = np.nan
 
-            ## Aplly overlap correction
+            ## Apply overlap correction
             sigOLCor[:, :, indxt] = np.expand_dims(sigBGCor_total / olFunc,  -1)
             BGOLCor[:, indxt] = np.expand_dims(bg_total, -1)
             heightFullOverlapCor[:, indxt] = np.expand_dims(np.take(height, idxOL), -1)
@@ -207,13 +212,13 @@ def fixLowest(overlap:np.ndarray, indexsearchmax:int, thres:float=0.05):
     """Very rough fix for exploding values in the very near range of the overlap function.
 
     in the lowest heights (below indexsearchmax, e.g. 800m)
-    search for chunks, where the overlap function is smaller than a treshold (thres e.g. 0.05)
-    in that chunk take the miniumum and fill heights below
+    search for chunks, where the overlap function is smaller than a threshold (thres e.g. 0.05)
+    in that chunk take the minimum and fill heights below
     
     Parameters
     ----------
     overlap : list
-        List of dicts including ovelap functions per cloud free period.
+        List of dicts including overlap functions per cloud free period.
     indexsearchmax :int
         Maximum height index for the applying the fix.
     thres : float
