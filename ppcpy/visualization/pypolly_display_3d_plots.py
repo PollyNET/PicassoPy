@@ -1499,10 +1499,18 @@ def pollyDisplayRH(nc_dict,config_dict,polly_conf_dict,saveFolder,donefilelist_d
     zLim = [0,100]
     partnerLabel = polly_conf_dict['partnerLabel']
     colormap_basic = polly_conf_dict['colormap_basic']
-    imgFormat = polly_conf_dict['imgFormat']
+    #imgFormat = polly_conf_dict['imgFormat']
+    imgFormat = "svg"
 
-    RH = nc_dict['RH']
-    quality_mask = nc_dict['QM_RH']
+    WVMR = nc_dict['WVMR']['data']
+
+    retrieving_info = json.loads(nc_dict['WVMR']['attributes']['retrieving_info'])
+    wvc = round(float(retrieving_info['wv_calibration_constant_used']['value']),3)
+    wvc_unit = retrieving_info['wv_calibration_constant_used']['unit']
+
+    RH = nc_dict['RH']['data']
+    #quality_mask = nc_dict['QM_RH']
+    quality_mask = np.where(RH > 0, 0, 0)
     height = nc_dict['height']['data']
     time = nc_dict['time']['data']
 
@@ -1521,11 +1529,11 @@ def pollyDisplayRH(nc_dict,config_dict,polly_conf_dict,saveFolder,donefilelist_d
     RH, quality_mask = readout.fill_time_gaps_of_matrix(time, RH, quality_mask)
 
     ## get date and convert to datetime object
-    date_00 = datetime.strptime(nc_dict['m_date'], '%Y-%m-%d')
+    date_00 = datetime.strptime(nc_dict['m_date'], '%Y%m%d')
     date_00 = date_00.timestamp()
 
     ## set x-lim to 24h or only to last available timestamp
-    x_lims = readout.set_x_lims(flagPlotLastProfilesOnly=config_dict['flagPlotLastProfilesOnly'],mdate=date_00,last_timestamp=nc_dict['time'][-1])
+    x_lims = readout.set_x_lims(flagPlotLastProfilesOnly=config_dict['flagPlotLastProfilesOnly'],mdate=date_00,last_timestamp=nc_dict['time']['data'][-1])
 
     ## convert these datetime.datetime objects to the correct format for matplotlib to work with.
     x_lims = date2num(x_lims)
@@ -1549,6 +1557,7 @@ def pollyDisplayRH(nc_dict,config_dict,polly_conf_dict,saveFolder,donefilelist_d
     ## transpose and flip for correct plotting
     RH = np.ma.transpose(RH)  ## matrix has to be transposed for usage with pcolormesh!
     RH = np.flip(RH,0)
+    RH = downsample_nearest(RH, factor=4)
 
     # define the colormap
     cmap = load_colormap(name=colormap_basic)
@@ -1658,7 +1667,7 @@ def pollyDisplayRH(nc_dict,config_dict,polly_conf_dict,saveFolder,donefilelist_d
                                     wavelength = 407,
                                     filename = saveFilename,
                                     level = 0,
-                                    info = f"Rel.Humidity plots with WV calibration constant {nc_dict['WVMR___wv_calibration_constant_used']}",
+                                    info = f"Rel.Humidity plots with WV calibration constant {wvc} {wvc_unit}",
                                     nc_zip_file = nc_dict['PollyDataFile'],
                                     nc_zip_file_size = 9000000,
                                     active = 1,
