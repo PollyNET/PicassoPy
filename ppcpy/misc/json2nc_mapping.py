@@ -106,46 +106,50 @@ def create_netcdf_from_dict(nc_file_path:str, data_cube, data_dict:dict,
 
                 # Add variable attributes
                 for attr_name, attr_value in attributes.items():
-                    #print(attr_name,attr_value)
+                    # print(f"--attr_name: {attr_name}, --attr_value: {attr_value}")
                     if isinstance(attr_value, (dict)):
-                        #print(var_name)
-                        #print(attr_value)
+                        # print("\nvar_name:", var_name)
+                        # print("attr_value:", attr_value)
                         for key in attr_value.keys():
-                           #print(key)
-                           #print(attr_value[key])
-                            if isinstance(attr_value[key], (dict)) and 'value' in attr_value[key].keys() and attr_value[key]['value'].startswith("__"):
-                                before, separator, after = attr_value[key]['value'].partition("__")
-                                #print(after)
-                                if '[' and ']' in after:
-                                    dict_name = after.split('[')[0]
-                                    #print(after)
-                                    nested_keys = extract_bracket_values(after)
-                                    #print(nested_keys)
-                                    extraction = getattr(data_cube, dict_name)
-                                    for nested_key in nested_keys:
-                                        if nested_key in extraction:
-                                            #print(f'nested_key: {nested_key} in extraction')
-                                            extraction = extraction[nested_key]
-                                            #print(extraction)
-                                        elif nested_key == '*' and isinstance(cldFreeIndx, (int, float)) and len(extraction) > cldFreeIndx:
-                                            #print(f'nested_key in *: {nested_key} in extraction')
-                                            extraction = extraction[int(cldFreeIndx)]
-                                            #print(extraction)
-                                        else:
-                                            #print(f'nested_key: {nested_key} NOT in extraction')
-                                            extraction = attr_value[key]['value']
-                                            #print(extraction)
-                                            break
-                            
-                                    if 'smoothwin' in nested_key.lower() and isinstance(extraction, (float, int, np.ndarray)):
-                                        attr_value[key]['value'] = extraction*7.5 # x hight-resolution=7.5m
-                                    elif "refbeta" in nested_key.lower() and isinstance(extraction, (float, int)):
-                                        result = extraction*1e6 # [m^{-1}*Sr^{-1} --> [Mm^{-1}*Sr^{-1}
-                                        attr_value[key]['value'] = f"{result:.2e}"
-                                    elif "eta" in nested_key.lower():
-                                        attr_value[key]['value'] = f"{extraction:.2f}"
-                                    else:
-                                        attr_value[key]['value'] = extraction
+                            # print("\nkey:", key)
+                            # print("attr_value[key]:", attr_value[key])
+                            # print("type(attr_value[key]):", type(attr_value[key]))
+                            if isinstance(attr_value[key], (dict)):
+                                for subkey in attr_value[key].keys():
+                                    # print("\nsubkey:", subkey)
+                                    if attr_value[key][subkey].startswith("__"):
+                                        before, separator, after = attr_value[key][subkey].partition("__")
+                                        # print("\nafter:", after)
+                                        if '[' and ']' in after:
+                                            dict_name = after.split('[')[0]
+                                            # print("\nafter:", after)
+                                            nested_keys = extract_bracket_values(after)
+                                            # print("nested_keys:", nested_keys)
+                                            extraction = getattr(data_cube, dict_name)
+                                            for nested_key in nested_keys:
+                                                if nested_key in extraction:
+                                                    # print(f'\nnested_key: {nested_key} in extraction')
+                                                    extraction = extraction[nested_key]
+                                                    # print("extraction:", extraction)
+                                                elif nested_key == '*' and isinstance(cldFreeIndx, (int, float)) and len(extraction) > cldFreeIndx:
+                                                    # print(f'nested_key in *: {nested_key} in extraction')
+                                                    extraction = extraction[int(cldFreeIndx)]
+                                                    # print("extraction:", extraction)
+                                                else:
+                                                    # print(f'nested_key: {nested_key} NOT in extraction')
+                                                    extraction = attr_value[key][subkey]
+                                                    # print("extraction:", extraction)
+                                                    break
+                                    
+                                            if 'smoothwin' in nested_key.lower() and isinstance(extraction, (float, int, np.ndarray)):
+                                                attr_value[key][subkey] = extraction*7.5 # x hight-resolution=7.5m
+                                            elif "refbeta" in nested_key.lower() and isinstance(extraction, (float, int)):
+                                                result = extraction*1e6 # [m^{-1}*Sr^{-1} --> [Mm^{-1}*Sr^{-1}
+                                                attr_value[key][subkey] = f"{result:.2e}"
+                                            elif "eta" in nested_key.lower():
+                                                attr_value[key][subkey] = f"{extraction:.2f}"
+                                            else:
+                                                attr_value[key][subkey] = extraction
 
                         setattr(var, attr_name, json.dumps(attr_value))
                     elif isinstance(attr_value, (str)):
@@ -155,7 +159,6 @@ def create_netcdf_from_dict(nc_file_path:str, data_cube, data_dict:dict,
                         setattr(var, attr_name, attr_value)
                     elif isinstance(attr_value, (list)):
                         setattr(var, attr_name, attr_value)
-
 
                 # Add variable data (if provided)
                 if data is not None:

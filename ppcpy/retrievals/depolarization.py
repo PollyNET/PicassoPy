@@ -58,7 +58,7 @@ def voldepol_cldFreeGrps(data_cube, ret_prof_name:str) -> dict:
     config_dict = data_cube.polly_config_dict.copy()
     opt_profiles = data_cube.retrievals_profile[ret_prof_name].copy()
     logging.debug(f"no_profiles: {len(opt_profiles)}")
-    logging.debug(f"{opt_profiles[0].keys()}")
+    # logging.debug(f"{opt_profiles[0].keys()}")
 
     # signal = 'TCor'
     signal = 'BGCor'
@@ -276,7 +276,7 @@ def pardepol_cldFreeGrps(data_cube, ret_prof_name:str) -> dict:
     # config_dict = data_cube.polly_config_dict # <-- Not used!
     opt_profiles = data_cube.retrievals_profile[ret_prof_name].copy()
     logging.debug(f"no_profiles {len(opt_profiles)}")
-    logging.debug(f"{opt_profiles[0].keys()}")
+    # logging.debug(f"{opt_profiles[0].keys()}")
     # signal = 'BGCor' # <-- Not used!
 
     for i, cldFree in enumerate(data_cube.clFreeGrps):

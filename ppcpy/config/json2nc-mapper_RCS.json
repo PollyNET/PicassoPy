@@ -161,6 +161,24 @@
         "comment": ""
       }
     },
+    "RCS_460_total_FR": {
+      "dtype": "f8",
+      "shape": [
+        "time",
+        "height"
+      ],
+      "data": null,
+      "_FillValue": -999999999,
+      "attributes": {
+        "unit": "a.u.",
+        "unit_html": "a.u.",
+        "long_name": "range corrected signal FR_460nm",
+        "standard_name": "RCS_FR_460nm",
+        "plot_range": "0., 50.",
+        "plot_scale": "linear",
+        "comment": ""
+      }
+    },
     "RCS_532_total_FR": {
       "dtype": "f8",
       "shape": [

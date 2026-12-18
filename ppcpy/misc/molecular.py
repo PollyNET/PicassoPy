@@ -847,6 +847,10 @@ def calc_profiles(met_profiles:list, wavelengths:list=[355, 387, 407, 532, 607, 
     """
 
     logging.debug(f"len mean_profiles: {len(met_profiles)}")
+    if not met_profiles:
+        logging.warning("No Cloud free groups detected. Aborting Molecular calculation.")
+        return {}
+    
     shp = (len(met_profiles), met_profiles[0].height.shape[0])
     logging.debug(f"shape of the molecular scattering {shp} for the wavelengths {wavelengths}.")
 
