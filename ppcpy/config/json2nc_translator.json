@@ -272,6 +272,26 @@
                                                  "parameter":"AEStd_Ext_355_532",
                                                  "channel":"355_total_FR"
                             },
+                            "WVMR": {
+                                                 "method":"raman",
+                                                 "parameter":"wvmr_407_FR",
+                                                 "channel":"407_total_FR"
+                            },
+                            "uncertainty_WVMR": {
+                                                 "method":"raman",
+                                                 "parameter":"wvmrStd_407_FR",
+                                                 "channel":"407_total_FR"
+                            },
+                            "RH": {
+                                                 "method":"raman",
+                                                 "parameter":"rh_407_FR",
+                                                 "channel":"407_total_FR"
+                            },
+                            "uncertainty_RH": {
+                                                 "method":"raman",
+                                                 "parameter":"rhStd_407_FR",
+                                                 "channel":"497_total_FR"
+                            },
                             "reference_height_355": {
                                                  "method":"refH",
                                                  "parameter":"refHeight",

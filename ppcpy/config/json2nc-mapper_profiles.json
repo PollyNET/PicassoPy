@@ -1030,6 +1030,78 @@
         "comment": ""
       }
     },
+    "WVMR": {
+      "dtype": "f8",
+      "shape": ["height"],
+      "data": null,
+      "_FillValue": -999,
+      "attributes": {
+        "unit": "g kg^-1",
+        "unit_html": "g kg<sup>-1</sup>",
+        "long_name": "water vapor mixing ratio",
+        "plot_range": [0.0, 50.0],
+        "plot_scale": "linear",
+        "source": "__device",
+       "retrieving_info": {
+            "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "g/kg", "method": "__WVCused[407_FR][method]"}
+            },
+        "comment": "flagCalibrated: yes; Calibration instrument: Model;"
+      }
+    },
+    "uncertainty_WVMR": {
+      "dtype": "f8",
+      "shape": ["height"],
+      "data": null,
+      "_FillValue": -999,
+      "attributes": {
+        "unit": "g kg^-1",
+        "unit_html": "g kg<sup>-1</sup>",
+        "long_name": "absolut water vapor mixing ratio uncertainty",
+        "plot_range": [0.0, 50.0],
+        "plot_scale": "linear",
+        "source": "__device",
+       "retrieving_info": {
+            "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "g/kg", "method": "__WVCused[407_FR][method]"}
+            },
+        "comment": "flagCalibrated: yes; Calibration instrument: Model;"
+      }
+    },
+    "RH": {
+      "dtype": "f8",
+      "shape": ["height"],
+      "data": null,
+      "_FillValue": -999,
+      "attributes": {
+        "unit": "%",
+        "unit_html": "%",
+        "long_name": "relative humidity",
+        "plot_range": [0.0, 50.0],
+        "plot_scale": "linear",
+        "source": "__device",
+       "retrieving_info": {
+            "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "g/kg", "method": "__WVCused[407_FR][method]"}
+            },
+        "comment": "flagCalibrated: yes; Calibration instrument: Model;"
+      }
+    },
+    "uncertainty_RH": {
+      "dtype": "f8",
+      "shape": ["height"],
+      "data": null,
+      "_FillValue": -999,
+      "attributes": {
+        "unit": "%",
+        "unit_html": "%",
+        "long_name": "absolut relative humidity uncertainty",
+        "plot_range": [0.0, 50.0],
+        "plot_scale": "linear",
+        "source": "__device",
+       "retrieving_info": {
+            "wv_calibration_constant_used": {"value": "__WVCused[407_FR][WVC]", "unit": "g/kg", "method": "__WVCused[407_FR][method]"}
+            },
+        "comment": "flagCalibrated: yes; Calibration instrument: Model;"
+      }
+    },
     "reference_height_355": {
       "dtype": "f8",
       "shape": ["reference_height"],
